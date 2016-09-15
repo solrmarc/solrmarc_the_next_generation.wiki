@@ -8,16 +8,16 @@ Some of the speed-up achieved is due to "compiling" the index specification into
 
 Among the many changes in this new version are:
 
-    Much richer index specification language
-    Ability to compile user-supplied custom methods at runtime
-    Ability to run multiple indexers in threads in parallel
-    Ability to gather records and submit them to Solr in large chunks
-    Ability to run against multiple different versions of Solr without needing to be re-compiled
+  *  Much richer index specification language
+  *  Ability to compile user-supplied custom methods at runtime
+  *  Ability to run multiple indexers in threads in parallel
+  *  Ability to gather records and submit them to Solr in large chunks
+  *  Ability to run against multiple different versions of Solr without needing to be re-compiled
 
 With all these changes some of the features of previous versions are no longer available/no longer needed:
 
-    The release will no longer being combined into a One-Jar file. There is now just a single normal jar file, plus a small list of dependencies.
-    The release no longer will support direct writing to Solr index files. It merely builds SolrInputDocument objects and sends them to an already running Solr Server.
-    The project will no longer include "example" builds. They will exist but they will be separate GitHub repositories
+  *  The release will no longer being combined into a One-Jar file. There is now just a single normal jar file, plus a small list of dependencies.
+  *  The release no longer will support direct writing to Solr index files. It merely builds SolrInputDocument objects and sends them to an already running Solr Server.
+  *  The project will no longer include "example" builds. They will exist but they will be separate GitHub repositories
 
 
