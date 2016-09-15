@@ -45,7 +45,7 @@ If you want to extract publication information from the 260abc subfields, or fro
 
     published_text = 260abc:264abc?(ind2 = '1' || ind2 = '4')
 
-or if you wanted to extract "journal titles" from the 245 field, but only if the item was a "journal" that indicates this by an "s" in character 6 of the record leader.
+or if you wanted to extract "journal titles" from the 245 field, but only if the item was a "journal" that indicates this by an "s" in character 7 of the record leader.
 
     journal_title_text = {245a:LNK245a} ? (000[7] = 's' )
 
