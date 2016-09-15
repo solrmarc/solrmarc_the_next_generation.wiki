@@ -1,5 +1,3 @@
-##A much richer index specification language.
-
 ### Previous SolrMarc Index Specification
 For simple index specifications, the prior version of SolrMarc would handle entries like the following:
 
