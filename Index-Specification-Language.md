@@ -28,7 +28,7 @@ To that end, it supports adding one or more options after the field spec separat
     stripAccent             -- strip accent marks and diacritics from characters
     stripPunct              -- strip all punctuation everywhere
     stripInd2               -- strip a number of characters from the $a subfield equal to the digit in indicator2
-    toUpper                 --  convert all letters to uppercase
+    toUpper                 -- convert all letters to uppercase
     toLower                 -- convert all letters to lowercase
     titleSortUpper          -- equal to cleanEach, cleanEnd, stripAccent, stripPunct, stripInd2, toUpper
     titleSortLower          -- equal to cleanEach, cleanEnd, stripAccent, stripPunct, stripInd2, toLower
