@@ -8,7 +8,7 @@ Some of the speed-up achieved is due to "compiling" the index specification into
 
 Among the many changes in this new version are:
 
-  *  [Much richer index specification language](wiki/Index-Specification-Language)
+  *  [Much richer index specification language](Index-Specification-Language)
   *  [Ability to compile user-supplied custom methods at runtime](Compile-User-supplied-Custom-Methods-at-Runtime)
   *  Ability to run multiple indexers in threads in parallel
   *  Ability to gather records and submit them to Solr in large chunks
