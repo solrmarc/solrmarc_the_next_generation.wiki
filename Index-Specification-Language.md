@@ -13,7 +13,7 @@ It would extract the data from the specified field/subfields, and then apply the
     title_facet = custom, getSortableTitle
     journal_title_text = custom, getJournalTitleText(245a:LNK245a)
 
-### the new, richer index specification language 
+### The new, richer index specification language 
 A major design goal of this new specification language is that it will accept everything that the previous version did, and produce essentially the same results given the same records.  Another major goal is to be able to handle much more complex situations before a user needs to create a custom indexing method.
 
 To that end, it supports adding one or more options after the field spec separated by commas, such as:
