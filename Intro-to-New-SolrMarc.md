@@ -10,6 +10,7 @@ Among the many changes in this new version are:
 
   *  [Much richer index specification language](Index-Specification-Language)
   *  [Ability to compile user-supplied custom methods at runtime](Compile-User-supplied-Custom-Methods-at-Runtime)
+  *  Ability to handle multiple input files of MARC records 
   *  Ability to gather records and submit them to Solr in large chunks
   *  Ability to run against multiple different versions of Solr without needing to be re-compiled
   *  Ability to run multiple indexers in threads in parallel
