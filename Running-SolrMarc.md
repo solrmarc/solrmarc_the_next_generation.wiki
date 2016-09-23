@@ -28,6 +28,10 @@ This list of directories is used to search:
  - for translation maps (in dir_in_list/translation_maps)
  - for java source code to compile (in dir_in_list/index_java/src)
 
+The "-solrURL" option (or "-u" ) specifies the URL of the running Solr server to which records are to be sent.  The SolrInputDocuments records will be sent to the specified URL using the SolrJ library.   If you specify the special case string of "stdout" rather than sending the records to Solr, it will print out what would have been sent in a human-readable way.  If you specify the special case string of "devnull" it will perform all of the work of indexing the records, and building the SolrInputDocuments, and then throw them away.  The "devnull" mode might be useful for performance testing, or perhaps for debugging.
+
+The "-config" option (or "-c" ) specifies the file (or files) that contain the index specifications to be used in indexing.  If multiple files are desired merely list them separated by commas.  The files will be processed in the order they appear in the option.  If a subsequent index specification file defines a index specification for the same field as appears in an earlier file, the earlier specification will be overridden and replaced.
+
 ### Other command line options
     -solrj "directory to look in for jars required for SolrJ" (defaults to lib-solrj)
     -lib_local  "directory to look in for additional jars and libraries" (defaults to lib_local)
