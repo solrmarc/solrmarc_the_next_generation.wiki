@@ -46,11 +46,12 @@ The "-lib_local" option specifies where jar files needed by code within your cus
 In addition to the values that can be specified via the above command-line options there are a number of special purpose System properties that can be defined on the command line using the the syntax -Dproperty=value that can affect the operation of SolrMarc.  Many of these are for use by advanced users or for debugging or tuning purposes and may not be needed for most users.
 
      -Dsolrmarc.method.report=true  
-             At program termination report the amount of time each indexing method required
+             At program termination report the amount of time each indexing 
+             method required
      -Dsolrmarc.indexer.threadcount=<int>  
              Number of parallel threads to use for indexing (defaults to 1)
-             If your custom methods or custom index scripts are not thread-safe, a number higher
-             than 1 may cause unexpected errors in your Solr records.
+             If your custom methods or custom index scripts are not thread-safe, a
+             number higher than 1 may cause unexpected errors in your Solr records.
      -Dsolrmarc.solrj.threadcount=<int>    
              Number of parallel threads to use for sending data to Solr (defaults to 4)
      -DrunInEclipse=true            
