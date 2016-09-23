@@ -15,6 +15,19 @@ For the sake of backwards-compatibility, this new version of SolrMarc can read a
      -solrURL "URL of Remote Solr to use"
      -config "index specification file to use"
 
+The "-reader_opts" option (or "-r" ) lists a file containing just the configuration options for the MarcReader such as: 
+ -  marc.to_utf_8 = (true|false)
+ -  marc.permissive = (true|false)
+ -  marc.default_encoding = (UTF8|MARC8|BESTGUESS|...)
+
+The "-dir" option can define one or more directories (separated by comma or semi-colon or vertical bar) where configuration information can be found.  The directories are searched in the order they are listed, and the first match is returned.  If this option is omitted, than it is set to be the location of the solrmarc_core jar file, and even if it is provided, the location of the solrmarc_core jar is appended as the last entry in the list of search directories.   
+
+This list of directories is used to search:
+ - for the reader_options file
+ - for beanshell indexing scripts (in dir_in_list/index_script)
+ - for translation maps (in dir_in_list/translation_maps)
+ - for java source code to compile (in dir_in_list/index_java/src)
+
 ### Other command line options
     -solrj "directory to look in for jars required for SolrJ" (defaults to lib-solrj)
     -lib_local  "directory to look in for additional jars and libraries" (defaults to lib_local)
