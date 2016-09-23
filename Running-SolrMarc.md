@@ -27,6 +27,7 @@ This list of directories is used to search:
  - for beanshell indexing scripts (in dir_in_list/index_script)
  - for translation maps (in dir_in_list/translation_maps)
  - for java source code to compile (in dir_in_list/index_java/src)
+ - for jar files needed for custom indexing methods (in dir_in_list/lib_local)
 
 The "-solrURL" option (or "-u" ) specifies the URL of the running Solr server to which records are to be sent.  The SolrInputDocuments records will be sent to the specified URL using the SolrJ library.   If you specify the special case string of "stdout" rather than sending the records to Solr, it will print out what would have been sent in a human-readable way.  If you specify the special case string of "devnull" it will perform all of the work of indexing the records, and building the SolrInputDocuments, and then throw them away.  The "devnull" mode might be useful for performance testing, or perhaps for debugging.
 
@@ -44,8 +45,14 @@ The "-lib_local" option specifies where jar files needed by code within your cus
 
 In addition to the values that can be specified via the above command-line options there are a number of special purpose System properties that can be defined on the command line using the the syntax -Dproperty=value that can affect the operation of SolrMarc.  Many of these are for use by advanced users or for debugging or tuning purposes and may not be needed for most users.
 
-     -Dsolrmarc.method.report=true  At program termination report the amount of time each indexing method required
-     -Dsolrmarc.indexer.threadcount=<int>  Number of parallel threads to use for indexing (defaults to 1)
-     -Dsolrmarc.solrj.threadcount=<int>    Number of parallel threads to use for sending data to Solr (defaults to 4)
-     -DrunInEclipse=true            Solely for debugging shutdown hooks in Eclipse
+     -Dsolrmarc.method.report=true  
+             At program termination report the amount of time each indexing method required
+     -Dsolrmarc.indexer.threadcount=<int>  
+             Number of parallel threads to use for indexing (defaults to 1)
+             If your custom methods or custom index scripts are not thread-safe, a number higher
+             than 1 may cause unexpected errors in your Solr records.
+     -Dsolrmarc.solrj.threadcount=<int>    
+             Number of parallel threads to use for sending data to Solr (defaults to 4)
+     -DrunInEclipse=true            
+             Solely for debugging shutdown hooks in Eclipse
  
