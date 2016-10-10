@@ -3,15 +3,18 @@ The Top-level classes that run SolrMarc are in the package org.solrmarc.driver
  
  - BootableMain.java      The base class for main routines that can be called by the Boot class.  Does all of the command-line argument processing, and additional dynamic jar loading.
 
- - ConfigDriver.java
-IndexDriver.java
+ - ConfigDriver.java      A backwards-compatibiity driver program.  Reads an old-style config.properties file, and builds the correct command-line to call the IndexDriver class.
 
-Indexer.java
+ - IndexDriver.java       Uses the command-line arguments to create a MarcReader, a collection of AbstractValueIndexer objects, and a SolrProxy object and then passes them to the Indexer class.  
 
-ThreadedIndexer.java
+ - Indexer.java           The single-threaded reference implementation of the indexing process. Reads a record, builds the SolrInputDocument, and sends it to the SolrProxy.  
 
-MarcReaderThread.java
-ChunkIndexerWorker.java
-IndexerWorker.java
+ - ThreadedIndexer.java   The multi-threaded, producer-consumer implementation of the Indexer class, AKA where the magic happens.
 
-RecordAndDoc.java
+ - MarcReaderThread.java  Used by ThreadedIndexer.  Reads records, puts them in a queue.
+
+ - IndexerWorker.java     Used by ThreadedIndexer.  Takes a records from a queue, processes the index specifications to produce a SolrInputDocument, puts that in a queue.
+
+ - ChunkIndexerWorker.java  Used by ThreadedIndexer.  Takes a chunk of SolrInputDocuments from a queue, send them to Solr.
+
+ - RecordAndDoc.java      Used by the Indexing Queues, consists of a Record and a SolrInputDocument.
