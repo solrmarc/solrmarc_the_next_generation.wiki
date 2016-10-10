@@ -18,3 +18,23 @@ The Top-level classes that run SolrMarc are in the package org.solrmarc.driver
  - ChunkIndexerWorker.java  Used by ThreadedIndexer.  Takes a chunk of SolrInputDocuments from a queue, send them to Solr.
 
  - RecordAndDoc.java      Used by the Indexing Queues, consists of a Record and a SolrInputDocument.
+
+
+The heart of the index specification processing in in the package  org.solrmarc.index.indexer 
+
+ - ValueIndexerFactory.java   -- The primary driver for reading index specifications, and building AbstractValueIndexer objects.   A global singleton instance.
+
+FullScanner.lex             -- The Jflex specification for the lexical tokenizer of the Index Specification Parser.
+FullConditionalParser.cup   -- The Java Cup specification for the LALR parser generator
+
+
+VerboseSymbolFactory.java   -- Used by the parser and scanner in debug mode.
+FullConditionalParser.java  -- generated Java code for the LALR parser.
+FullConditionalScanner.java -- generated Java code for the JFlex tokenizer.
+FullSym.java                -- Used by the parser and scanner.
+
+IndexerSpecException.java   --  A runtime exception that can be used to indicate a problem with the Index Specification
+
+AbstractValueIndexer.java   --  The abstract class created by the ValueIndexerFactory for each Index Specification.
+MultiValueIndexer.java      --  The concrete implementation of AbstractValueIndexer, consists of a MultiValue Extractor, zero or more multivalue maps, plus a multivalue collector.
+
